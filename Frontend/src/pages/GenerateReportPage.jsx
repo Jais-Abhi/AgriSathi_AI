@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { useLocation, useNavigate } from 'react-router';
+import React, { useState } from 'react';
+import { useNavigate } from 'react-router';
 import { 
   FaArrowLeft,
   FaDownload,
@@ -16,45 +16,60 @@ import {
   FaShieldAlt,
   FaTrophy
 } from 'react-icons/fa';
+import FormCard from '../components/FormCard';
 
 const GenerateReportPage = () => {
-  const location = useLocation();
   const navigate = useNavigate();
   const [formData, setFormData] = useState(null);
-  const [isGenerating, setIsGenerating] = useState(true);
+  const [isGenerating, setIsGenerating] = useState(false);
 
-  useEffect(() => {
-    // Simulate report generation delay
-    const timer = setTimeout(() => {
+  const handleFormSubmit = (data) => {
+    setFormData(data);
+    setIsGenerating(true);
+    setTimeout(() => {
       setIsGenerating(false);
-    }, 2000);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }, 1200);
+  };
 
-    if (location.state?.formData) {
-      setFormData(location.state.formData);
+  const handleNewReport = () => {
+    setFormData(null);
+    setIsGenerating(false);
+  };
+
+  const cropDetails = {
+    rice: {
+      name: 'Rice',
+      optimalTemp: '20-30°C',
+      waterNeeded: '1000-1500 mm',
+      growthPeriod: '120-150 days',
+      yield: '4-6 tons/hectare'
+    },
+    wheat: {
+      name: 'Wheat',
+      optimalTemp: '15-25°C',
+      waterNeeded: '450-650 mm',
+      growthPeriod: '120-140 days',
+      yield: '3-5 tons/hectare'
+    },
+    maize: {
+      name: 'Maize',
+      optimalTemp: '21-27°C',
+      waterNeeded: '500-800 mm',
+      growthPeriod: '100-130 days',
+      yield: '4-8 tons/hectare'
     }
+  };
 
-    return () => clearTimeout(timer);
-  }, [location.state]);
-
-  if (!formData) {
-    return (
-      <div className="min-h-screen bg-gradient-to-b from-white to-green-50 flex items-center justify-center px-4">
-        <div className="text-center">
-          <div className="animate-spin mb-4">
-            <FaSeedling className="text-6xl text-green-600 mx-auto" />
-          </div>
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Please provide farming details</h2>
-          <p className="text-gray-600 mb-6">Go back to the form and submit your information to generate a report.</p>
-          <button
-            onClick={() => navigate('/')}
-            className="bg-green-600 text-white px-8 py-3 rounded-lg hover:bg-green-700 transition-colors"
-          >
-            Back to Form
-          </button>
-        </div>
-      </div>
-    );
-  }
+  const getCropDetails = () => {
+    return cropDetails[formData?.crop] || {
+      name: formData?.crop ? formData.crop.charAt(0).toUpperCase() + formData.crop.slice(1) : 'Crop',
+      optimalTemp: '15-30°C',
+      waterNeeded: '600-1000 mm',
+      growthPeriod: '90-180 days',
+      yield: '2-8 tons/hectare'
+    };
+  };
 
   const recommendations = {
     "Organic Fertilizer": [
