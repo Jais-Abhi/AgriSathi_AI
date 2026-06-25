@@ -6,12 +6,17 @@ const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
   const navigate = useNavigate();
 
+  const handleNavigation = (path) => {
+    navigate(path);
+    setIsOpen(false);
+  };
+
   return (
     <nav className="bg-white shadow-md sticky top-0 z-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
-          <div className="flex items-center cursor-pointer" onClick={() => navigate('/')}>
+          <div className="flex items-center cursor-pointer" onClick={() => handleNavigation('/')}>
             <div className="flex items-center space-x-2">
               <div className="bg-green-600 p-2 rounded-lg">
                 <FaLeaf className="text-white text-xl" />
@@ -25,32 +30,29 @@ const Navbar = () => {
 
           {/* Desktop Menu */}
           <div className="hidden md:flex items-center space-x-8">
-            <a
-              href="#"
+            <button
+              onClick={() => handleNavigation('/')}
               className="text-gray-700 hover:text-green-600 font-medium transition-colors"
             >
               Home
-            </a>
-            <a
-              href="#"
+            </button>
+            <button
+              onClick={() => handleNavigation('/features')}
               className="text-gray-700 hover:text-green-600 font-medium transition-colors"
             >
               Features
-            </a>
-            <a
-              href="#"
+            </button>
+            <button
+              onClick={() => handleNavigation('/about')}
               className="text-gray-700 hover:text-green-600 font-medium transition-colors"
             >
               About
-            </a>
-            <a
-              href="#"
-              className="text-gray-700 hover:text-green-600 font-medium transition-colors"
+            </button>
+            <button 
+              onClick={() => handleNavigation('/generate-report')}
+              className="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors font-medium"
             >
-              Contact
-            </a>
-            <button className="bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors font-medium">
-              Get Started
+              Generate Report
             </button>
           </div>
 
@@ -68,32 +70,29 @@ const Navbar = () => {
         {/* Mobile Menu */}
         {isOpen && (
           <div className="md:hidden pb-4 bg-white border-t border-gray-200">
-            <a
-              href="#"
-              className="block py-2 text-gray-700 hover:text-green-600 font-medium"
+            <button
+              onClick={() => handleNavigation('/')}
+              className="w-full text-left block py-2 text-gray-700 hover:text-green-600 font-medium px-4"
             >
               Home
-            </a>
-            <a
-              href="#"
-              className="block py-2 text-gray-700 hover:text-green-600 font-medium"
+            </button>
+            <button
+              onClick={() => handleNavigation('/features')}
+              className="w-full text-left block py-2 text-gray-700 hover:text-green-600 font-medium px-4"
             >
               Features
-            </a>
-            <a
-              href="#"
-              className="block py-2 text-gray-700 hover:text-green-600 font-medium"
+            </button>
+            <button
+              onClick={() => handleNavigation('/about')}
+              className="w-full text-left block py-2 text-gray-700 hover:text-green-600 font-medium px-4"
             >
               About
-            </a>
-            <a
-              href="#"
-              className="block py-2 text-gray-700 hover:text-green-600 font-medium"
+            </button>
+            <button
+              onClick={() => handleNavigation('/generate-report')}
+              className="w-full mt-2 bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors font-medium mx-4"
             >
-              Contact
-            </a>
-            <button className="w-full mt-2 bg-green-600 text-white px-6 py-2 rounded-lg hover:bg-green-700 transition-colors font-medium">
-              Get Started
+              Generate Report
             </button>
           </div>
         )}

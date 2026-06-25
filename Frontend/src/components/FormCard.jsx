@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router';
 import {
   crops,
   seasons,
@@ -17,6 +18,7 @@ import {
 } from 'react-icons/fa';
 
 const FormCard = ({ onSubmit }) => {
+  const navigate = useNavigate();
   const [formData, setFormData] = useState({
     crop: '',
     season: '',
@@ -38,7 +40,12 @@ const FormCard = ({ onSubmit }) => {
 
   const handleSubmit = (e) => {
     e.preventDefault();
-    onSubmit(formData);
+    // Call the HomePage onSubmit first for any local state management
+    if (onSubmit) {
+      onSubmit(formData);
+    }
+    // Then navigate to the report page with form data
+    navigate('/generate-report', { state: { formData } });
   };
 
   return (
