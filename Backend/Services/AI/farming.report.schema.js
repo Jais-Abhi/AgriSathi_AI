@@ -1,29 +1,58 @@
 import { z } from "zod";
 
-const interviewReportSchema = z.object({
-    success: z.boolean().describe("Whether the input validation succeeded and the report generation was possible."),
-    message: z.string().nullable().describe("A user-friendly message explaining why report generation failed, or null if successful."),
-    title : z.string().nullable().describe("The title of the interview report."),
-    matchScore : z.number().nullable().describe("The match score between the candidate's resume or self description and the job requirements, ranging from 0 to 100."),
-    technicalQuestions : z.array(z.object({
-        question : z.string().describe("The technical question asked during the interview."),
-        intension : z.string().describe("The intention behind the question asked by the interviewer."),
-        answer : z.string().describe("The candidate's expected answer to the technical question."),
-    })).describe("A list of technical questions asked during the interview, along with the candidate's answers and the interviewer's intentions."),
-    behaviourQuestions : z.array(z.object({
-        question : z.string().describe("The behavioral question asked during the interview."),
-        intension : z.string().describe("The intention behind the question asked by the interviewer."),
-        answer : z.string().describe("The candidate's expected answer to the behavioral question."),
-    })).describe("A list of behavioral questions asked during the interview, along with the candidate's answers and the interviewer's intentions."),
-    skillGaps : z.array(z.object({
-        skill : z.string().describe("The skill that is lacking in the candidate's profile."),
-        severity : z.enum(["low", "medium", "high"]).describe("The severity of the skill gap."),
-    })).describe("A list of skill gaps in the candidate's profile."),
-    preparationPlans : z.array(z.object({
-        day : z.number().describe("The day of the week for the preparation plan."),
-        focusArea : z.string().describe("The focus area for the preparation plan."),
-        tasks : z.array(z.string().describe("The tasks for the preparation plan.")).describe("The tasks for the preparation plan."),
-    })).describe("A list of preparation plans for the candidate."),
+const farmingAdviceSchema = z.object({
+    success: z.boolean().describe("Whether the AI successfully generated sustainable farming recommendations."),
+
+    message: z.string().nullable().describe("A user-friendly message explaining why recommendation generation failed, or null if successful."),
+
+    summary: z.string().nullable().describe("A short summary of the farmer's situation based on the provided crop, season, and farming problem."),
+
+    priorityLevel: z.enum(["low", "medium", "high"]).nullable().describe("The severity level of the reported farming problem."),
+
+    estimatedRecoveryTime: z.string().nullable().describe("The estimated time required for the crop to recover after following the recommended practices."),
+
+    organicFertilizers: z.array(
+        z.string().describe("An organic fertilizer recommendation.")
+    ).describe("A list of suitable organic fertilizers for the given crop and farming condition."),
+
+    waterSavingMethods: z.array(
+        z.string().describe("A water-saving recommendation.")
+    ).describe("A list of water conservation methods suitable for the given crop and season."),
+
+    pestManagement: z.array(
+        z.string().describe("An eco-friendly pest management recommendation.")
+    ).describe("A list of sustainable pest control methods for the reported farming problem."),
+
+    sustainablePractices: z.array(
+        z.string().describe("A sustainable farming practice.")
+    ).describe("A list of environmentally friendly farming practices recommended for the farmer."),
+
+    preventiveMeasures: z.array(
+        z.string().describe("A preventive measure.")
+    ).describe("A list of preventive measures to reduce the chances of similar farming problems in the future."),
+
+    expectedBenefits: z.array(
+        z.string().describe("An expected benefit.")
+    ).describe("A list of benefits the farmer can expect after following the recommended practices."),
+
+    dos: z.array(
+        z.string().describe("A recommended action.")
+    ).describe("A list of actions the farmer should follow."),
+
+    donts: z.array(
+        z.string().describe("An action the farmer should avoid.")
+    ).describe("A list of actions the farmer should avoid."),
+
+    sustainabilityScore: z.number().min(0).max(100).nullable().describe("An overall sustainability score ranging from 0 to 100 based on the recommended farming practices."),
+
+    environmentalImpact: z.object({
+        soilHealth: z.string().describe("Expected impact of the recommendations on soil health."),
+        waterConservation: z.string().describe("Expected impact of the recommendations on water conservation."),
+        chemicalReduction: z.string().describe("Expected reduction in the use of chemical fertilizers and pesticides."),
+        biodiversity: z.string().describe("Expected impact of the recommendations on local biodiversity and ecosystem.")
+    }).nullable().describe("The environmental benefits of following the recommended sustainable farming practices."),
+
+    aiDisclaimer: z.string().nullable().describe("A disclaimer informing the user that the recommendations are AI-generated and should be verified with local agricultural experts when necessary.")
 });
 
-export default interviewReportSchema;
+export default farmingAdviceSchema;
