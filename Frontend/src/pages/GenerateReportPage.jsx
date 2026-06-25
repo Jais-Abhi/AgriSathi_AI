@@ -4,14 +4,13 @@ import {
   FaArrowLeft,
   FaDownload,
   FaPrint,
-  FaShare2,
+  FaShareAlt,
   FaSeedling,
   FaCloud,
   FaBug,
   FaMapMarkerAlt,
   FaLeaf,
   FaTint,
-  FaLeafGreen,
   FaCheckCircle,
   FaLightbulb,
   FaShieldAlt,
@@ -185,7 +184,7 @@ const GenerateReportPage = () => {
                 onClick={handleShare}
                 className="flex items-center gap-2 bg-purple-600 text-white px-4 py-2 rounded-lg hover:bg-purple-700 transition-colors text-sm"
               >
-                <FaShare2 /> Share
+                <FaShareAlt /> Share
               </button>
             </div>
           </div>
@@ -243,7 +242,7 @@ const GenerateReportPage = () => {
             {/* Crop Information */}
             <section className="bg-white rounded-xl shadow-lg p-8 md:p-10 mb-8">
               <h2 className="text-3xl font-bold text-gray-900 mb-6 flex items-center">
-                <FaLeafGreen className="text-green-600 mr-3" />
+                <FaLeaf className="text-green-600 mr-3" />
                 Crop Information & Guidelines
               </h2>
               <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
@@ -271,7 +270,7 @@ const GenerateReportPage = () => {
               {Object.entries(recommendations).map(([category, items], index) => (
                 <div key={index} className="bg-white rounded-xl shadow-lg p-8 md:p-10">
                   <h3 className="text-2xl font-bold text-gray-900 mb-6 flex items-center">
-                    {category === "Organic Fertilizer" && <FaLeafGreen className="text-green-600 mr-3" />}
+                    {category === "Organic Fertilizer" && <FaLeaf className="text-green-600 mr-3" />}
                     {category === "Water Saving Tips" && <FaTint className="text-blue-600 mr-3" />}
                     {category === "Pest Management" && <FaBug className="text-red-600 mr-3" />}
                     {category === "Sustainable Practices" && <FaShieldAlt className="text-purple-600 mr-3" />}

@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { 
   FaBug, 
-  FaDroplet, 
+  FaTint, 
   FaLeaf, 
   FaChartLine, 
   FaShieldAlt, 
@@ -27,7 +27,7 @@ const FeaturesPage = () => {
       ]
     },
     {
-      icon: <FaDroplet className="text-4xl" />,
+      icon: <FaTint className="text-4xl" />,
       title: "Water Conservation",
       description: "Optimize irrigation schedules and techniques to reduce water usage by up to 40% while maintaining crop productivity.",
       details: [

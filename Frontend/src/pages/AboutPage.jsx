@@ -1,10 +1,10 @@
 import React from 'react';
-import { FaLeaf, FaTarget, FaUsers, FaGlobe, FaCheckCircle } from 'react-icons/fa';
+import { FaLeaf, FaBullseye, FaUsers, FaGlobe, FaCheckCircle } from 'react-icons/fa';
 
 const AboutPage = () => {
   const values = [
     {
-      icon: <FaTarget className="text-4xl text-green-600" />,
+      icon: <FaBullseye className="text-4xl text-green-600" />,
       title: "Sustainability",
       description: "Promoting sustainable farming practices that protect the environment for future generations"
     },
@@ -78,7 +78,7 @@ const AboutPage = () => {
           {/* Vision */}
           <div className="bg-gradient-to-br from-blue-50 to-blue-100 p-8 md:p-10 rounded-2xl">
             <h2 className="text-3xl font-bold text-gray-900 mb-4 flex items-center">
-              <FaTarget className="text-blue-600 mr-3" />
+              <FaBullseye className="text-blue-600 mr-3" />
               Our Vision
             </h2>
             <p className="text-gray-700 text-lg leading-relaxed">
